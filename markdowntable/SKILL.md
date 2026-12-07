@@ -17,15 +17,22 @@ Turn the tables in one uploaded document into one markdown file. Everything that
 
 ## Invoking
 
-`/markdowntable [format]`, with the file attached, or a natural request. The optional format argument (case-insensitive, also accepted in plain wording such as "give me excel"):
+`/markdowntable [argument]`, with the file attached, or a natural request. Arguments are case-insensitive and also understood in plain wording such as "give me excel".
 
-| Argument | Result |
+| Argument | Description |
 | --- | --- |
-| none | `.md` file |
-| `csv` | `.csv` file (several tables: a `.zip` with one CSV per table, since a CSV holds one table) |
-| `excel`, `xls`, `xlsx` | always an `.xlsx` file, never legacy `.xls`; say so in one line if the user wrote `xls` |
+| *(none)* | Extract the tables and return a `.md` file |
+| `csv` | Return a `.csv` file (several tables: a `.zip` with one CSV per table, since a CSV holds one table) |
+| `excel` | Return an `.xlsx` file, one sheet per table |
+| `xls` | Same as `excel`: always an `.xlsx` file, never legacy `.xls`; say so in one line |
+| `xlsx` | Return an `.xlsx` file, one sheet per table |
+| `help` | Show this list of arguments with their descriptions; process nothing |
 
-An unknown argument: ask which of the above they want.
+### help
+
+When the argument is `help` (or the user asks what the skill or its arguments do), reply with the table above plus two short lines: it handles one PDF, `.docx` or image per run, and only tables are extracted. Do not ask for a file, run any script or create any file. Check for `help` before anything else.
+
+An unknown argument: show the same table and ask which one they want.
 
 ## Workflow
 

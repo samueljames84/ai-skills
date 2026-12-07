@@ -24,6 +24,7 @@
 
 ## 🧩 Features
 
+- `help` argument lists every argument with its description.
 - Converts the whole PDF or only the pages you choose.
 - Accepts page input in many forms and asks you when none is given or it is unclear.
 - Keeps all necessary text, numbers, table and figure labels, captions, notes, warnings and code listings exactly.
@@ -51,6 +52,7 @@
 ## ▶️ Usage
 
 ```text
+/markdownpdf help
 /markdownpdf manual.pdf
 /markdownpdf manual.pdf 5-12
 /markdownpdf manual.pdf 1,4,7-9
@@ -58,6 +60,12 @@
 /markdownpdf manual.pdf last 5
 /markdownpdf manual.pdf the Installation chapter
 ```
+
+| Argument | Description |
+|---|---|
+| `help` (also `-h`, `--help`, `?`) | Lists all arguments with their descriptions and does nothing else |
+| `<file>` | The PDF to convert (one per run) |
+| `<pages>` | The pages to convert, in any of the forms below; asked for when omitted or unclear |
 
 | Page input | Meaning |
 |---|---|
@@ -183,4 +191,4 @@ markdownpdf/
 - Planned: export of tables to Excel (`.xlsx`), for example for bank statements.
 
 ---
-Date: 2026-12-02
+Date: 2026-12-07

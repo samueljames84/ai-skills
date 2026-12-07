@@ -29,6 +29,7 @@
 - Masks secrets such as passwords, keys and tokens.
 - Saves long scripts (over about a page) as separate files and references them by name.
 - Stops and asks when the task is unfinished or something is unclear, instead of guessing.
+- `help` argument lists every argument with its description.
 - Optional `reuse` keyword adds a detailed, ready-to-paste prompt for continuing the work in a new chat.
 - Updates the previous document when run again in the same chat.
 
@@ -51,6 +52,7 @@
 Run the command at the end of a chat, after the task is done:
 
 ```text
+/markdownme help
 /markdownme
 /markdownme focus on the nginx config
 /markdownme reuse
@@ -59,6 +61,7 @@ Run the command at the end of a chat, after the task is done:
 
 | Argument | Effect |
 |---|---|
+| `help` (also `-h`, `--help`, `?`) | Lists all arguments with their descriptions and does nothing else |
 | none | Summarises the whole conversation |
 | free text, such as `focus on the nginx config` | Gives that topic more depth and trims the rest, while still covering the whole purpose |
 | `reuse` | Adds the final `How to Reuse This Document` section with a detailed prompt in a code block; without it, that section is never added |
@@ -146,4 +149,4 @@ All behaviour lives in `SKILL.md`. To change the skill:
 - Output is English only.
 
 ---
-Date: 2026-12-02
+Date: 2026-12-07

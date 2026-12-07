@@ -1,6 +1,6 @@
 ---
 name: markdownme
-description: Turn a long AI chat into a clean, professional markdown document that captures the final outputs and the steps taken to reach them, so the user never has to scroll back through the conversation. Use this skill whenever the user types /markdownme (with or without arguments), or asks to summarise, document, wrap up, export, or "save as markdown" the work done in the current chat, even if they don't say "markdown". Also use it when the user says a task is finished and wants the important results, final scripts, settings or instructions pulled out for later reuse in future prompts. The optional keyword `reuse` adds a detailed ready-to-paste reuse prompt.
+description: Turn a long AI chat into a clean, professional markdown document that captures the final outputs and the steps taken to reach them, so the user never has to scroll back through the conversation. Use this skill whenever the user types /markdownme (with or without arguments), or asks to summarise, document, wrap up, export, or "save as markdown" the work done in the current chat, even if they don't say "markdown". Also use it when the user says a task is finished and wants the important results, final scripts, settings or instructions pulled out for later reuse in future prompts. The optional keyword `reuse` adds a detailed ready-to-paste reuse prompt, and `/markdownme help` lists all arguments.
 ---
 
 # markdownme
@@ -19,6 +19,27 @@ Condense the whole conversation into one reusable markdown document. The reader 
 - Optional arguments after the command narrow the emphasis, for example `/markdownme focus on the nginx config` or `/markdownme keep it to the deployment steps`. Treat the argument as a priority hint: give that topic more depth and trim the rest. Still make sure the document covers the whole purpose of the task.
 - The keyword `reuse` (for example `/markdownme reuse`, or combined with a focus such as `/markdownme reuse focus on the nginx config`) adds the "How to Reuse This Document" section. Without that keyword, never add it.
 - With no arguments, summarise the entire conversation.
+
+## Help argument
+
+If the argument is `help` (also `-h`, `--help` or `?`), do not read the conversation and do not create any document. Reply with the block below as normal chat text, then stop:
+
+```text
+/markdownme: turn this chat into a clean markdown document
+
+Arguments
+  help          Show this list (also -h, --help, ?) and do nothing else
+  reuse         Add the final "How to Reuse This Document" section with a detailed, ready-to-paste prompt
+  <free text>   Focus the document on a topic, for example: focus on the nginx config
+  (no argument) Summarise the whole conversation
+
+Arguments can be combined, for example: /markdownme reuse focus on the nginx config
+
+Examples
+  /markdownme
+  /markdownme focus on the deployment steps
+  /markdownme reuse
+```
 
 ## Workflow
 

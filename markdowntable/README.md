@@ -16,9 +16,12 @@ Attach one file and either type the command or ask in plain words ("extract the 
 | --- | --- |
 | *(none)* | `.md` file |
 | `csv` | `.csv` file (several tables: a `.zip` with one CSV per table) |
-| `excel`, `xls`, `xlsx` | `.xlsx` file (never legacy `.xls`) |
+| `excel` | `.xlsx` file, one sheet per table |
+| `xls` | same as `excel`: `.xlsx` file, never legacy `.xls` |
+| `xlsx` | `.xlsx` file, one sheet per table |
+| `help` | lists all arguments with their descriptions; processes nothing |
 
-Arguments are case-insensitive. An unknown argument makes the skill ask which format you want.
+Arguments are case-insensitive. An unknown argument shows the help list and asks which one you want.
 
 ## What you get
 

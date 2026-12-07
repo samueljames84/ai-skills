@@ -1,6 +1,6 @@
 ---
 name: markdownpdf
-description: Convert a PDF (whole file, a page range, or chapters) into a compact, AI-friendly markdown file that keeps all necessary content while using far fewer tokens than reading the raw PDF, so it can be used as precise context in later prompts. Use this skill whenever the user types /markdownpdf (with or without a file and page numbers), or asks to convert, extract, read efficiently, compress, or "turn this PDF into markdown" for use with AI, even if they do not say "markdown". Pictures, diagrams, charts and formulas are converted into short code blocks the AI can understand. English PDFs only.
+description: Convert a PDF (whole file, a page range, or chapters) into a compact, AI-friendly markdown file that keeps all necessary content while using far fewer tokens than reading the raw PDF, so it can be used as precise context in later prompts. Use this skill whenever the user types /markdownpdf (with or without a file and page numbers), or asks to convert, extract, read efficiently, compress, or "turn this PDF into markdown" for use with AI, even if they do not say "markdown". Pictures, diagrams, charts and formulas are converted into short code blocks the AI can understand. English PDFs only. `/markdownpdf help` lists all arguments.
 ---
 
 # markdownpdf
@@ -20,6 +20,37 @@ Convert a PDF into one markdown file written for an AI reader, not a human one. 
 Accept page input in any form and interpret it generously: `5`, `5-12`, `1,4,7-9`, `20-` (page 20 to the end), `-5` (start to 5), `first 10`, `last 5`, `pages 5 to 12`, `all` or `whole`, or chapter and section names (map them to pages using the PDF outline or headings). Page numbers always mean the physical position in the file (the 5th page of the PDF), not the number printed on the page.
 
 If no page input is given, or it cannot be understood, do not guess. Show the page count and the chapter outline (when the PDF has one) and ask whether to convert the whole PDF or which pages. Use the platform's choice or question tool when it has one. If the PDF is password protected, ask the user for the password. Pages outside the document are clipped to the real range and mentioned in the notes.
+
+## Help argument
+
+If the argument is `help` (also `-h`, `--help` or `?`), do not open any PDF and do not convert anything. Reply with the block below as normal chat text, then stop:
+
+```text
+/markdownpdf: convert a PDF into compact, AI-friendly markdown
+
+Arguments
+  help          Show this list (also -h, --help, ?) and do nothing else
+  <file>        The PDF to convert (one PDF per run); upload or attach it if it is not in the chat
+  <pages>       Which pages to convert; if omitted or unclear, you are asked to choose
+                  5            page 5
+                  5-12         pages 5 to 12
+                  1,4,7-9      a list of pages and ranges
+                  20-  / -5    page 20 to the end / the start to page 5
+                  first 10, last 5
+                  all, whole   the entire PDF
+                  <chapter>    a chapter or section name, mapped to pages using the PDF outline
+
+Notes
+  - Page numbers are the position in the file (the 5th page of the PDF), not the printed number.
+  - Pages outside the document are clipped to the real range.
+  - Password-protected PDFs: you are asked for the password.
+  - English PDFs only. Large selections are split by chapter after a warning.
+
+Examples
+  /markdownpdf manual.pdf
+  /markdownpdf manual.pdf 5-12
+  /markdownpdf manual.pdf the Installation chapter
+```
 
 ## Workflow
 
